@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTA Insight — Edição 20261228_112224</title>
+  <style>
+    :root {
+      --bg-1: #020817;
+      --bg-2: #071225;
+      --card: #ffffff;
+      --text: #102033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #0D3B66;
+      --secondary: #00B4D8;
+      --accent: #38bdf8;
+      --soft: rgba(255,255,255,0.08);
+      --shadow: 0 20px 60px rgba(0,0,0,0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(0,180,216,0.16), transparent 24%),
+        radial-gradient(circle at top left, rgba(56,189,248,0.08), transparent 20%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      padding: 24px 14px 56px;
+    }
+
+    .wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0D3B66 0%, #125b86 45%, #00B4D8 100%);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.04) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 14px;
+      color: #fff;
+      font-size: 54px;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      color: rgba(255,255,255,0.94);
+      font-size: 18px;
+      line-height: 1.65;
+      max-width: 690px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-media {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-media img {
+      max-width: 100%;
+      max-height: 185px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .intro-card {
+      background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #dbeafe;
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .intro-card .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #7ddcff;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .intro-card p {
+      margin: 0;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .sections {
+      display: grid;
+      gap: 22px;
+    }
+
+    .section-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-top {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .section-number {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0D3B66, #00B4D8);
+      color: #fff;
+      font-weight: bold;
+      font-size: 22px;
+      box-shadow: 0 10px 28px rgba(13,59,102,0.28);
+    }
+
+    .section-kicker {
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      font-weight: bold;
+      margin: 4px 0 8px;
+    }
+
+    .section-card h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+
+    .section-content {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .section-content h3 {
+      margin: 24px 0 10px;
+      font-size: 20px;
+      color: #0f3f68;
+    }
+
+    .section-content p {
+      margin: 0 0 16px;
+      font-size: 18px;
+      line-height: 1.85;
+      color: var(--text);
+    }
+
+    .bullet-list {
+      margin: 0 0 18px 0;
+      padding-left: 22px;
+    }
+
+    .bullet-list li {
+      margin-bottom: 10px;
+      line-height: 1.75;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .insight-box {
+      margin-top: 24px;
+      background: linear-gradient(135deg, rgba(13,59,102,0.06), rgba(0,180,216,0.10));
+      border: 1px solid rgba(13,59,102,0.10);
+      border-left: 6px solid var(--secondary);
+      border-radius: 20px;
+      padding: 20px 22px;
+    }
+
+    .insight-label {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .insight-box p {
+      margin: 0;
+      color: #12324c;
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .aplicacoes-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(0,180,216,0.08), rgba(56,189,248,0.05));
+      border: 1px solid rgba(0,180,216,0.18);
+      border-radius: 20px;
+      padding: 20px 22px;
+    }
+
+    .aplicacoes-label {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .aplicacoes-content {
+      color: #12324c;
+      line-height: 1.85;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .oportunidade-box {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(13,59,102,0.05);
+      color: #12324c;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .setores-box {
+      margin-top: 12px;
+      color: #36536e;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 28px;
+      background:
+        linear-gradient(135deg, rgba(10,25,47,0.98), rgba(18,43,84,0.92));
+      border: 1px solid rgba(125,220,255,0.12);
+      border-radius: 24px;
+      padding: 26px 24px;
+      color: #dbeafe;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .footer-brand h3 {
+      margin: 0 0 10px;
+      color: #fff;
+      font-size: 26px;
+    }
+
+    .footer-brand p {
+      margin: 0;
+      line-height: 1.8;
+      color: #bfd3ea;
+      font-size: 15px;
+    }
+
+    .footer-meta {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .footer-meta .meta-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #7ddcff;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .footer-meta .meta-item {
+      margin-bottom: 10px;
+      color: #dbeafe;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .footer a {
+      color: #7ddcff;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .footer-bottom {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: #8fb0d2;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px 10px 40px;
+      }
+
+      .hero-inner {
+        padding: 18px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .hero-copy {
+        order: 2;
+      }
+
+      .hero-media {
+        order: 1;
+        min-height: auto;
+        padding: 16px;
+      }
+
+      .hero-media img {
+        max-height: 120px;
+      }
+
+      .hero-copy h1 {
+        font-size: 34px;
+        line-height: 1.08;
+      }
+
+      .hero-copy p {
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .hero-pills {
+        gap: 8px;
+      }
+
+      .pill {
+        font-size: 13px;
+        padding: 9px 12px;
+      }
+
+      .intro-card {
+        padding: 18px;
+      }
+
+      .intro-card p {
+        font-size: 15px;
+      }
+
+      .section-card {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .section-top {
+        grid-template-columns: 52px 1fr;
+        gap: 14px;
+      }
+
+      .section-number {
+        width: 52px;
+        height: 52px;
+        font-size: 18px;
+        border-radius: 14px;
+      }
+
+      .section-card h2 {
+        font-size: 24px;
+      }
+
+      .section-content p,
+      .bullet-list li {
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .section-content h3 {
+        font-size: 18px;
+      }
+
+      .insight-box {
+        padding: 16px 16px 16px 18px;
+      }
+
+      .insight-box p {
+        font-size: 15px;
+      }
+
+      .aplicacoes-box {
+        padding: 16px 16px 18px;
+      }
+
+      .aplicacoes-content,
+      .oportunidade-box {
+        font-size: 15px;
+      }
+
+      .footer {
+        padding: 20px 18px;
+        border-radius: 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .footer-brand h3 {
+        font-size: 22px;
+      }
+
+      .footer-brand p,
+      .footer-meta .meta-item {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>OTA Insight</h1>
+            <p>Portal Inteligente de Informações Automatizadas, com leitura estratégica sobre tecnologia, IA, GovTech, Educação, Saúde e oportunidades diretamente conectadas ao posicionamento da OTACOM.</p>
+
+            <div class="hero-pills">
+              <span class="pill">📅 28/12/2026</span>
+              <span class="pill">📰 Edição 20261228_112224</span>
+              <span class="pill">🚀 Radar Estratégico OTACOM</span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img src="https://moisesbaiao-otacom.github.io/ota-insight-newsletter/ota-insight-newsletter.png" alt="OTA Insight Newsletter" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-card">
+      <div class="label">Resumo editorial</div>
+      <p>Esta edição organiza os principais sinais de mercado da semana em blocos de leitura executiva, facilitando entendimento rápido, visão estratégica e identificação de oportunidades práticas para evolução do portfólio OTACOM.</p>
+    </section>
+
+    <div class="sections">
+      
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">01</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2>Visão Geral</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p># OTA Insight — Edição #1 | Semana de 22 de dezembro de 2026</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>Este tema apresenta sinais relevantes para posicionamento estratégico da OTACOM, geração de novos produtos digitais e conexão entre tecnologia, inteligência operacional e impacto real no mercado.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">02</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2>1. Resumo executivo — o que um dono ou diretor de empresa precisa saber esta semana</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p>A semana foi marcada por dois sinais claros e opostos sobre inteligência artificial: de um lado, a tecnologia provando seu valor como ferramenta de gestão, tomada de decisão e até fabricação doméstica; do outro, ataques cibernéticos com IA atingindo hospitais, empresas de pagamento e infraestruturas críticas em vários países.</p><p>Para quem lidera uma empresa privada, o recado é direto: <strong>IA já está gerando resultado para quem age, e risco real para quem ignora.</strong> O CEO da Anthropic usa IA para revisar suas próprias decisões e identificar pontos cegos. Mais de 50 empresas de pagamento na China foram invadidas por sistemas de ataque movidos a IA. Um hospital americano voltou ao papel e caneta após um ataque sofisticado.</p><p>A boa notícia: a maioria das empresas ainda pode se preparar antes de ser alvo. E pode começar a usar IA para trabalhar melhor ainda esta semana.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>Este tema apresenta sinais relevantes para posicionamento estratégico da OTACOM, geração de novos produtos digitais e conexão entre tecnologia, inteligência operacional e impacto real no mercado.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">03</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2>2. Tendências em IA para empresas — o que já dá para aplicar</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">04</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># O CEO da Anthropic usa IA para tomar decisões — e você pode fazer o mesmo</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> Dario Amodei, fundador da Anthropic, revelou ao Business Insider que usa o Claude regularmente para apoiar decisões na empresa. A frase que resume a lógica: *"Ele me ajuda a enxergar meus próprios vieses, as coisas que posso perder por estar olhando por uma lente turva."*</p><p><strong>Por que importa para a sua empresa:</strong> Donos e diretores de empresas tomam dezenas de decisões por semana — sobre contratos, fornecedores, contratações, preços, prioridades. Ter uma IA que questiona, aponta inconsistências e oferece perspectivas alternativas é como ter um consultor disponível a qualquer hora, sem custo por hora.</p><p><strong>O que fazer com isso:</strong> Comece simples. Antes de fechar um contrato importante ou tomar uma decisão de investimento, descreva a situação para uma IA e peça que ela aponte riscos que você possa estar ignorando. Não para substituir sua decisão — para melhorá-la.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">05</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># "Vibe Printing": fabricação com IA e impressoras 3D sai do laboratório para o dia a dia</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> A Wired reportou um movimento crescente chamado *vibe printing* — pessoas e pequenas empresas usando IA combinada com impressoras 3D para fabricar peças, produtos e componentes em casa ou em pequenas oficinas, sem depender de fábricas ou fornecedores externos.</p><p><strong>Por que importa para a sua empresa:</strong> Para empresas que precisam de peças específicas, moldes, suportes, proteções, sinalizações ou componentes de baixa tiragem, isso representa uma mudança real de custo e prazo. O que antes levava semanas e custava caro pode ser produzido localmente em horas.</p><p><strong>O que fazer com isso:</strong> Mapeie quais peças ou componentes a sua operação compra com frequência, em pequenas quantidades ou com prazo longo. Avalie se algum desses itens poderia ser produzido internamente com suporte de IA para o design.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">06</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># 2026 foi o ano em que a IA dominou as manchetes — 2027 é o ano de agir</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> Balanços da imprensa internacional confirmam: 2026 foi o ano em que a IA saiu dos laboratórios e entrou de vez nas empresas, nos governos e no cotidiano. Modelos mais capazes, agentes autônomos, regulação tentando correr atrás e um mercado de trabalho em transformação acelerada.</p><p><strong>Por que importa para a sua empresa:</strong> Empresas que entraram em 2026 testando IA estão entrando em 2027 com vantagem competitiva real. As que ficaram esperando estão começando com atraso. A diferença entre os dois grupos vai crescer ao longo do próximo ano.</p><p><strong>O que fazer com isso:</strong> Defina pelo menos um processo da sua empresa para automatizar ou melhorar com IA no primeiro trimestre de 2027. Não precisa ser o maior processo — precisa ser concreto.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">07</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2>3. Hardware e infraestrutura — custos e o que muda na prática</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>O avanço de dispositivos, edge computing e infraestrutura crítica cria espaço para ofertas OTACOM integrando totens, painéis, sensores, quiosques e ambientes inteligentes com software de gestão centralizada.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">08</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># Chips de IA: China investe $20 bilhões em Intel diante do bloqueio à Nvidia</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> ByteDance, Alibaba e Tencent firmaram compromisso de compra de mais de 2 milhões de chips Intel de IA, em um pacote que pode ultrapassar US$ 20 bilhões. O movimento é uma resposta direta às restrições dos EUA ao fornecimento de chips Nvidia para a China.</p><p><strong>Por que importa para a sua empresa:</strong> Disputas geopolíticas em torno de chips afetam o preço e a disponibilidade de servidores, equipamentos e soluções de IA no mundo todo. No curto prazo, empresas que dependem de infraestrutura de nuvem ou hardware importado podem sentir variações de custo.</p><p><strong>O que fazer com isso:</strong> Ao contratar soluções de IA ou infraestrutura tecnológica, priorize fornecedores com contratos de longo prazo e que tenham clareza sobre a cadeia de suprimentos dos componentes que utilizam.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">09</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># Emissões das big techs subiram 20% em 2025 por causa dos data centers de IA</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> Amazon, Google, Meta e Microsoft registraram crescimento de aproximadamente 20% nas emissões de carbono em 2025, puxado pelo aumento de consumo energético dos data centers que sustentam serviços de IA.</p><p><strong>Por que importa para a sua empresa:</strong> Dois impactos práticos: o custo de energia dos serviços de nuvem tende a subir, e empresas com agenda ESG precisam monitorar a pegada ambiental de suas ferramentas digitais.</p><p><strong>O que fazer com isso:</strong> Revise quais serviços de nuvem sua empresa consome e se eles têm compromissos públicos de eficiência energética. Considere isso como critério em futuras contratações.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">10</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2>4. Automação e produtividade — onde empresas estão ganhando tempo e dinheiro</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>Este tema apresenta sinais relevantes para posicionamento estratégico da OTACOM, geração de novos produtos digitais e conexão entre tecnologia, inteligência operacional e impacto real no mercado.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">11</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># Agente de IA com humano no loop: produtividade sem perder controle</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> Uma nova ferramenta chamada *ftask* foi publicada como solução de código aberto. Ela funciona como uma caixa de entrada de tarefas para agentes de IA: o agente executa etapas, mas avisa o humano nos pontos críticos e aguarda aprovação antes de continuar.</p><p><strong>Por que importa para a sua empresa:</strong> Um dos maiores medos de quem pensa em automação é perder o controle do processo. Esse modelo resolve exatamente isso: a IA faz o trabalho pesado, mas o responsável humano continua como ponto de decisão nas etapas que importam.</p><p><strong>O que fazer com isso:</strong> Identifique processos repetitivos na sua empresa — entrada de dados, geração de relatórios, respostas a e-mails, triagem de pedidos — e avalie quais poderiam ser automatizados com supervisão humana em pontos-chave. Esse é o modelo mais seguro para começar.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">12</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># Bend 2: linguagem de programação para IA que roda em CPU e GPU sem configuração</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> O pesquisador Victor Taelin apresentou o Bend 2, uma linguagem de programação com paralelismo automático que compila para CPU ou GPU sem necessidade de configuração especializada. Resumindo: desenvolvedores podem criar ferramentas de IA de alto desempenho sem ser especialistas em infraestrutura.</p><p><strong>Por que importa para a sua empresa:</strong> Isso reduz o custo e o tempo de desenvolvimento de sistemas customizados com IA. Para empresas que precisam de automações específicas — como controle de estoque, visão computacional ou coleta de dados —, o custo de desenvolver soluções sob medida tende a cair.</p><p><strong>O que fazer com isso:</strong> Ao planejar sistemas internos para 2027, não descarte soluções customizadas por achá-las caras demais. O cenário está mudando rapidamente.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">13</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2>5. Atendimento e vendas com IA</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">14</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># IA como destaque de visibilidade: o caso do turismo da Eslovênia</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> Um estudo divulgado esta semana analisou como a Eslovênia aparece quando viajantes consultam ferramentas de IA para planejar viagens. O resultado mostrou boa visibilidade do país nas respostas de modelos como ChatGPT e Claude.</p><p><strong>Por que importa para a sua empresa:</strong> Cada vez mais clientes estão usando IA para buscar produtos, serviços e fornecedores — especialmente no B2B. Se a sua empresa não aparece nas respostas de ferramentas de IA, ela está invisível para uma parcela crescente de potenciais clientes.</p><p><strong>O que fazer com isso:</strong> Certifique-se de que sua empresa tem presença digital estruturada: site atualizado, perfil no Google Meu Negócio, conteúdo claro sobre o que você oferece. Isso alimenta os modelos de IA com informações corretas sobre o seu negócio.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">15</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># Robôs de atendimento e IA: o mercado de transporte como alerta</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> A expansão dos robotáxis da Waymo está gerando conflito com motoristas de aplicativo nos EUA. Para alguns, é uma "ameaça existencial". Para outros, é um "bônus enorme" em eficiência urbana.</p><p><strong>Por que importa para a sua empresa:</strong> O que está acontecendo no transporte é um espelho do que virá em outras áreas: a IA não vai eliminar todas as funções humanas de uma vez, mas vai redefinir quais funções têm valor. Empresas que entendem isso antes têm tempo de reposicionar suas equipes.</p><p><strong>O que fazer com isso:</strong> Faça um mapa dos cargos da sua empresa e identifique quais tarefas são repetitivas e previsíveis (candidatas à automação) e quais exigem julgamento, relacionamento ou criatividade (onde o humano continua sendo o diferencial).</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">16</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2>6. Riscos e cuidados — segurança, dados e regulação que afetam empresas</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>Este tema apresenta sinais relevantes para posicionamento estratégico da OTACOM, geração de novos produtos digitais e conexão entre tecnologia, inteligência operacional e impacto real no mercado.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">17</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># Ataque com IA derruba hospital americano e obriga retorno ao papel</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> O Orlando Health, rede hospitalar dos EUA, confirmou ter sofrido um ataque cibernético pelo framework ARTEX — um sistema de ataque movido a IA que identifica vulnerabilidades, executa invasões e se adapta às defesas em tempo real. Os sistemas foram comprometidos a ponto de forçar as equipes a voltarem a registros em papel.</p><p><strong>Por que importa para a sua empresa:</strong> Se uma grande rede hospitalar pode ser derrubada, empresas menores — com menos recursos de segurança — são alvos ainda mais fáceis. Ataques com IA são mais rápidos, mais precisos e mais difíceis de detectar do que os métodos tradicionais.</p><p><strong>O que fazer com isso:</strong></p><ul class="bullet-list"><li>Revise quem tem acesso aos seus sistemas internos e se as senhas são fortes e únicas.</li><li>Garanta que há backup recente e isolado dos dados críticos da empresa.</li><li>Avalie contratar uma auditoria de segurança — não precisa ser cara para ser eficaz.</li></ul><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">18</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># Mais de 50 empresas de pagamento na China foram hackeadas com IA</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> Hackers usaram ferramentas de IA para explorar falhas nos sistemas internos de gestão de mais de 50 empresas de pagamento na China. Os atacantes alteraram códigos internos e emitiram ordens de transferência bancária diretamente para os bancos. É o primeiro caso de grande escala desse tipo na China continental, parte de uma onda global iniciada em setembro de 2026.</p><p><strong>Por que importa para a sua empresa:</strong> Empresas que operam com sistemas de gestão financeira, emissão fiscal ou controle de pagamentos estão no radar desse tipo de ataque. O vetor de entrada costuma ser um sistema interno mal configurado ou com acesso amplo demais.</p><p><strong>O que fazer com isso:</strong></p><ul class="bullet-list"><li>Restrinja o acesso a sistemas financeiros e fiscais apenas às pessoas que realmente precisam.</li><li>Habilite autenticação em dois fatores em todos os sistemas críticos.</li><li>Desconfie de qualquer alteração não solicitada em cadastros bancários ou ordens de pagamento.</li></ul><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">19</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># Projeto Glasswing: a Anthropic usou IA para encontrar falhas de segurança</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> A Anthropic publicou os resultados do Projeto Glasswing, no qual usou sua própria IA para identificar vulnerabilidades de segurança em sistemas — antes que atacantes o fizessem. A abordagem se mostrou mais rápida e abrangente do que testes manuais tradicionais.</p><p><strong>Por que importa para a sua empresa:</strong> A mesma tecnologia que permite ataques pode ser usada para defesa. Ferramentas de análise de segurança com IA estão ficando acessíveis para empresas de todos os tamanhos.</p><p><strong>O que fazer com isso:</strong> Ao contratar qualquer serviço de segurança digital para 2027, pergunte ao fornecedor se ele utiliza IA na análise de vulnerabilidades. É um critério relevante de qualidade.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">20</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># Geoffrey Hinton alerta: IA sem controle pode levar a um "futuro sombrio"</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>O que aconteceu:</strong> Geoffrey Hinton, Nobel de Física e considerado o "padrinho da IA", voltou a alertar publicamente que, sem regulação adequada, a IA representa um risco existencial para a humanidade. O alerta foi amplamente coberto pela mídia internacional nesta semana.</p><p><strong>Por que importa para a sua empresa:</strong> Alertas de especialistas dessa magnitude costumam preceder movimentos regulatórios. Empresas que já operam com responsabilidade no uso de IA — transparência com clientes, proteção de dados, auditabilidade dos processos — estarão em posição mais confortável quando as regras chegarem.</p><p><strong>O que fazer com isso:</strong> Documente como e onde sua empresa usa IA. Ter esse registro é simples agora e pode ser muito valioso quando a regulação brasileira avançar.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">21</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2>7. Oportunidades práticas — ações para testar nas próximas semanas com a OTACOM</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>Este bloco reforça rotas práticas de posicionamento comercial da OTACOM, tanto em produtos atuais quanto em futuros ativos digitais, portais inteligentes e soluções verticais de alto valor.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">22</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># ✅ Ação 1: Automatize o controle de acesso com visão computacional</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>Contexto:</strong> Com ataques cibernéticos crescendo e sistemas internos cada vez mais críticos, controlar quem entra onde — fisicamente e digitalmente — é a base da segurança operacional.</p><p><strong>O que fazer:</strong> Implante um sistema de controle de acesso com reconhecimento facial ou biometria nas áreas sensíveis da sua empresa: servidores, estoques, áreas de produção, caixas.</p><p><strong>Com a OTACOM:</strong> Desenvolvemos e instalamos sistemas de controle de acesso com visão computacional adaptados ao layout e ao fluxo da sua operação. Sem hardware genérico — solução sob medida.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>Este tema apresenta sinais relevantes para posicionamento estratégico da OTACOM, geração de novos produtos digitais e conexão entre tecnologia, inteligência operacional e impacto real no mercado.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">23</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># ✅ Ação 2: Automatize a coleta de dados de estoque e pesagem</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>Contexto:</strong> Empresas que ainda registram estoque e pesagem manualmente estão sujeitas a erro, fraude e retrabalho. Com IA, esses processos se tornam contínuos, rastreáveis e confiáveis.</p><p><strong>O que fazer:</strong> Integre sensores e câmeras ao seu processo de entrada e saída de materiais, com registro automático e alertas em tempo real para divergências.</p><p><strong>Com a OTACOM:</strong> Oferecemos sistemas integrados de gestão de estoque e pesagem com coleta automática de dados, compatíveis com os principais ERPs do mercado.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>Este tema apresenta sinais relevantes para posicionamento estratégico da OTACOM, geração de novos produtos digitais e conexão entre tecnologia, inteligência operacional e impacto real no mercado.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">24</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># ✅ Ação 3: Proteja seus sistemas financeiros e fiscais com uma auditoria rápida</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>Contexto:</strong> Os ataques a empresas de pagamento na China mostram que sistemas internos de gestão são o principal vetor de entrada. No Brasil, sistemas de emissão fiscal e integração bancária têm o mesmo perfil de risco.</p><p><strong>O que fazer:</strong> Faça um diagnóstico de segurança dos seus sistemas de emissão de NF-e, controle financeiro e acesso a dados bancários. Revise permissões, senhas e backups.</p><p><strong>Com a OTACOM:</strong> Desenvolvemos sistemas de emissão fiscal e gestão com camadas de segurança e controle de acesso por perfil de usuário. Se você já usa um de nossos sistemas, entre em contato para revisar as configurações de segurança sem custo.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">25</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># ✅ Ação 4: Use IA para apoiar decisões de gestão — comece esta semana</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>Contexto:</strong> O CEO da Anthropic usa IA para revisar decisões estratégicas. Você pode fazer o mesmo, sem custo significativo, com ferramentas já disponíveis.</p><p><strong>O que fazer:</strong> Escolha uma decisão relevante que você tem pela frente — uma contratação, um contrato, uma mudança de processo — e use uma IA para analisar os prós, os contras e os riscos que você pode estar ignorando.</p><p><strong>Com a OTACOM:</strong> Se quiser ir além do uso pontual e criar fluxos estruturados de apoio à decisão com IA para a sua equipe, podemos desenvolver um sistema interno adaptado ao seu setor e à sua linguagem.</p><p>---</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>A evolução de agentes, copilotos e automação reforça oportunidades diretas para soluções OTACOM voltadas a atendimento inteligente, automação de processos, analytics e orquestração de serviços digitais.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    <section class="section-card">
+      <div class="section-top">
+        <div class="section-number">26</div>
+        <div>
+          <div class="section-kicker">Tema estratégico</div>
+          <h2># ✅ Ação 5: Mapeie seus processos repetitivos para automação em 2027</h2>
+        </div>
+      </div>
+
+      <div class="section-content">
+        <p><strong>Contexto:</strong> O modelo "humano no loop" — onde a IA faz o trabalho pesado e o humano aprova nos pontos críticos — é o caminho mais seguro e eficiente para começar a automatizar.</p><p><strong>O que fazer:</strong> Reúna sua equipe por uma hora e liste os processos que mais consomem tempo manual e repetitivo: lançamento de dados, geração de relatórios, respostas padrão, conferência de documentos, registros de obras ou pesagens.</p><p><strong>Com a OTACOM:</strong> Transformamos esse mapeamento em um plano de automação concreto e implementamos as soluções com sistemas sob medida — sem forçar ferramentas genéricas na sua operação.</p><p>---</p><p>*OTA Insight é produzido pela OTACOM. Para saber como aplicar qualquer uma dessas soluções na sua empresa, fale com a nossa equipe.*</p>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">💡 Insight OTACOM</div>
+        <p>Este tema apresenta sinais relevantes para posicionamento estratégico da OTACOM, geração de novos produtos digitais e conexão entre tecnologia, inteligência operacional e impacto real no mercado.</p>
+      </div>
+
+      <div class="aplicacoes-box">
+        <div class="aplicacoes-label">🚀 Aplicações Estratégicas OTACOM</div>
+        <div class="aplicacoes-content">👉 Aplicação prática em governos estaduais, governo federal, prefeituras, autarquias e órgãos públicos.<br>👉 Aplicação prática na Indústria 4.0, com foco em automação, IoT, inteligência operacional e otimização de processos.<br>👉 Aplicação prática na saúde, com foco em gestão, atendimento, monitoramento e análise inteligente de dados.<br>👉 Aplicação prática em empresas e operações corporativas, com ganhos em produtividade, atendimento e inteligência de negócio.</div>
+
+        <div class="oportunidade-box">
+          <strong>🎯 Oportunidade estratégica:</strong><br>
+          Essa tendência pode ser explorada como oportunidade estratégica para desenvolvimento ou posicionamento de soluções OTACOM, adaptadas à realidade de cada setor.
+        </div>
+
+        <div class="setores-box">
+          <strong>📌 Setores detectados:</strong> Governo, Indústria 4.0, Saúde, Empresas
+        </div>
+      </div>
+    </section>
+  
+    </div>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>OTA Insight</h3>
+          <p>Canal oficial da OTACOM para leitura estratégica, curadoria tecnológica e identificação de oportunidades em IA, GovTech, Educação, Saúde, automação e transformação digital.</p>
+        </div>
+
+        <div class="footer-meta">
+          <div class="meta-title">Informações da edição</div>
+          <div class="meta-item"><strong>Data:</strong> 28/12/2026</div>
+          <div class="meta-item"><strong>Arquivo:</strong> ota_insight_20261228_112224.html</div>
+          <div class="meta-item"><strong>Link permanente:</strong><br><a href="https://moisesbaiao-otacom.github.io/ota-insight-newsletter/ota_insight_20261228_112224.html">https://moisesbaiao-otacom.github.io/ota-insight-newsletter/ota_insight_20261228_112224.html</a></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>OTACOM — Conexões Inteligentes para uma VIDA Melhor.</span>
+        <span>Portal Inteligente de Informações Automatizadas</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
